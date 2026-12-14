@@ -537,3 +537,7 @@ fieldset legend + * { clear: both; }
   .seg-option span { font-size: 0.8125rem; letter-spacing: -0.01em; }
   .preview dt { font-size: 0.6875rem; }
 }
+/* Telefon: dok kucaš, navigacija se sklanja da ne pluta preko polja iznad tastature */
+@media (max-width: 760px) {
+  body:has(:is(textarea, select, input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([type="file"])):focus) .tabs { display: none; }
+}
