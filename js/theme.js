@@ -9,5 +9,7 @@
     if (m) m.setAttribute('content', t === 'light' ? '#F7F3EA' : '#111111');
   }
   apply();
+  // Otvoren unutar aplikacije The Golden Circle: aplikacija već ima svoju gornju traku sa krunom.
+  try { if (window.top !== window) document.documentElement.classList.add('embedded'); } catch (e) { document.documentElement.classList.add('embedded'); }
   window.addEventListener('storage', function (e) { if (e.key === 'gc:v1') apply(); });
 })();

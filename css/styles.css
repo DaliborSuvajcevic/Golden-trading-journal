@@ -501,4 +501,25 @@ fieldset legend + * { clear: both; }
   .hero-head > * { width: 100%; }
   .stats { width: 100%; }
   .actions .btn.primary { flex: 1 1 100%; }
+
+  /* Gornji deo: bez krune unutar aplikacije, balans i disciplina preko cele širine */
+  html.embedded .brand { display: none; }
+  .topbar-inner { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+  html.embedded .topbar-inner { grid-template-columns: 1fr; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .topbar-actions { grid-column: 1 / -1; justify-content: flex-end; gap: 8px; }
+  .topbar-actions .link { padding: 5px 11px; border: 1px solid var(--card-line); border-radius: 999px; text-decoration: none; font-size: 0.8125rem; }
+
+  /* Pregled: rezultat i kriva gore, četiri broja u jednom redu ispod */
+  .hero { display: grid; grid-template-areas: "fig" "chart" "stats"; gap: 0; }
+  .hero-head { display: contents; }
+  .hero-head > div:first-child { grid-area: fig; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .hero-figure { font-size: 2.25rem; }
+  .hero .equity, .hero .chart-empty { grid-area: chart; margin-top: 12px; }
+  .hero .chart-empty { padding: 34px 12px; font-size: 0.875rem; }
+  .hero .stats { grid-area: stats; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
+  .hero .stats > div, .hero .stats > div:first-child, .hero .stats > div:nth-child(odd) { padding: 9px 8px; border-radius: 12px; }
+  .hero .stats dt { font-size: 0.6875rem; white-space: normal; line-height: 1.25; }
+  .hero .stats dd { font-size: 0.9375rem; margin-top: 3px; }
+  .hero .stats dd small { display: block; font-size: 0.6875rem; }
 }
