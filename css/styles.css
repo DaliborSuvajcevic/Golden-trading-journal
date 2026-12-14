@@ -431,3 +431,74 @@ html[data-theme="light"] .gold,
 html[data-theme="light"] .meta dd.gold { color: #8A5A00; }
 html[data-theme="light"] .day.profit,
 html[data-theme="light"] .day.loss { color: #111111; }
+
+/* ==========================================================================
+   Izgled usklađen sa aplikacijom The Golden Circle (samo izgled, logika ista):
+   kartice, zaobljena polja, zlatni izbor i plutajuća navigacija sa reflektorom.
+   ========================================================================== */
+:root { --radius: 14px; --surface: #161616; --card-line: #2C2C2C; }
+html[data-theme="light"] { --card-line: #E4DCCB; }
+.btn { border-radius: 14px; min-height: 46px; padding: 10px 18px; }
+input[type="text"], input[type="number"], input[type="search"], input[type="datetime-local"], select, textarea { border-radius: 12px; border-color: var(--card-line); background: #0E0E0E; min-height: 46px; }
+html[data-theme="light"] input[type="text"], html[data-theme="light"] input[type="number"], html[data-theme="light"] input[type="search"], html[data-theme="light"] input[type="datetime-local"], html[data-theme="light"] select, html[data-theme="light"] textarea { background: #FFFFFF; }
+.view-title { font-size: 1.875rem; margin-bottom: 16px; }
+.block, .hero, fieldset, .empty {
+  margin: 0 0 12px; padding: 18px 18px 16px; border: 1px solid var(--card-line); border-top: 1px solid var(--card-line);
+  border-radius: 20px; background: var(--surface);
+}
+fieldset legend { float: left; width: 100%; margin-bottom: 14px; }
+fieldset legend + * { clear: both; }
+.block h2, fieldset legend { font-size: 1.125rem; margin-bottom: 14px; }
+.cols { gap: 0 12px; }
+.hero-figure { font-weight: 400; }
+.equity { margin-top: 20px; }
+.chart-empty { border-radius: 16px; }
+.preview { border: 0; border-radius: 14px; background: rgba(255, 177, 50, 0.07); padding: 12px 14px; margin-bottom: 18px; }
+.seg-option span { border-radius: 12px; border-color: var(--card-line); }
+.seg-option input:checked + span { background: var(--gold); border-color: var(--gold); box-shadow: none; color: #111111; font-weight: 600; }
+.day { border-radius: 10px; }
+.insights li { border-radius: 0 12px 12px 0; background: rgba(247, 243, 234, 0.03); padding: 12px 14px; }
+.tilt { border-radius: 16px; }
+.modal { border-radius: 22px; border-color: var(--card-line); }
+.toast { border-radius: 12px; }
+.footer { border-top: 0; padding-top: 8px; }
+.facts > div { border-bottom-color: var(--card-line); }
+
+@media (max-width: 760px) {
+  body { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: 120px; }
+  .topbar { border-bottom: 0; }
+  .topbar-inner { padding: 12px 0 4px; gap: 10px 16px; }
+  .brand img { width: 36px; height: 36px; }
+  .meta { gap: 10px; }
+  .meta > div { padding: 7px 12px; border: 1px solid var(--card-line); border-radius: 12px; background: var(--surface); }
+  .meta dd { font-size: 0.9375rem; }
+  .topbar-actions { justify-content: flex-start; gap: 16px; font-size: 0.8125rem; }
+  .view { padding: 14px 0 20px; }
+  .view-title { font-size: 1.75rem; margin-bottom: 14px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+  .stats > div, .stats > div:first-child, .stats > div:nth-child(odd) { padding: 10px 12px; border: 1px solid var(--card-line); border-radius: 14px; background: rgba(247, 243, 234, 0.03); }
+  .stats dd { font-size: 1.125rem; }
+  .hero-head { gap: 14px; }
+  .hero-figure { font-size: 2.5rem; }
+  .equity svg { height: 140px; }
+
+  /* Istorija: svaki trade je kartica */
+  .history tr { margin-bottom: 10px; padding: 14px 16px; border: 1px solid var(--card-line); border-radius: 18px; background: var(--surface); gap: 4px 16px; font-size: 0.875rem; }
+  .history td { line-height: 1.6; }
+  .history td:first-child { padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px solid var(--card-line); }
+
+  /* Navigacija: plutajuća crna traka sa zlatnim reflektorom, kao u aplikaciji */
+  .tabs {
+    left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 0;
+    background: #0B0B0B; border: 1px solid #242424; border-radius: 24px; overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .tab { position: relative; padding: 0; min-height: 60px; display: grid; place-items: center; border-top: 0; color: #77726A; font-weight: 500; }
+  .tab[aria-current="page"] { color: #FFB132; border-top: 0; }
+  .tab[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 34px; height: 3px; border-radius: 0 0 3px 3px; background: #FFB132; box-shadow: 0 0 12px #FFB132; }
+  .tab[aria-current="page"]::after { content: ""; position: absolute; top: 2px; left: 50%; transform: translateX(-50%); width: 70px; height: 100%; background: linear-gradient(rgba(255, 177, 50, 0.24), rgba(255, 177, 50, 0) 85%); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); pointer-events: none; }
+  .hero-head > * { width: 100%; }
+  .stats { width: 100%; }
+  .actions .btn.primary { flex: 1 1 100%; }
+}
