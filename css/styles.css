@@ -522,4 +522,18 @@ fieldset legend + * { clear: both; }
   .hero .stats dt { font-size: 0.6875rem; white-space: normal; line-height: 1.25; }
   .hero .stats dd { font-size: 0.9375rem; margin-top: 3px; }
   .hero .stats dd small { display: block; font-size: 0.6875rem; }
+
+  /* Izbori i pregled pozicije: slova staju u dugmad */
+  .seg { gap: 6px; }
+  .seg-option { min-width: 0; }
+  .seg-option span { padding: 10px 2px; font-size: 0.875rem; overflow: hidden; text-overflow: ellipsis; }
+  .preview { gap: 8px; }
+  .preview dt { font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preview dd { font-size: 1rem; }
+  .field-label { font-size: 0.8125rem; }
+  .block h2, fieldset legend { font-size: 1.0625rem; }
+}
+@media (max-width: 380px) {
+  .seg-option span { font-size: 0.8125rem; letter-spacing: -0.01em; }
+  .preview dt { font-size: 0.6875rem; }
 }
